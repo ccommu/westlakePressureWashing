@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Premium neighborhood pressure washing for driveways, trashcans, and bundled cleanups.">
+<title>Westlake Pressure Wash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #11151a;
+  --bg-elevated: #1a2026;
+  --ink: #ecf2f5;
+  --ink-dim: #97a6ad;
+  --accent: #4fb3e8;
+  --accent-strong: #2f86c4;
+  --rule: rgba(236, 242, 245, 0.08);
+  --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.55);
+  --radius: 1.25rem;
+  --radius-sm: 0.85rem;
+  --radius-pill: 999px;
+  --display: 'Barlow Condensed', sans-serif;
+  --body: 'Work Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+html.theme-light {
+  --bg: #f5f8fa;
+  --bg-elevated: #ffffff;
+  --ink: #15222a;
+  --ink-dim: #5d6e76;
+  --accent: #1f74ad;
+  --rule: rgba(21, 34, 42, 0.08);
+  --shadow: 0 24px 48px -24px rgba(21, 34, 42, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+header {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, calc(100% - 2rem));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.4rem;
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--rule);
+}
+
+.logo {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.logo small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+nav a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.icon-sun {
+  display: block;
+}
+
+.icon-moon {
+  display: none;
+}
+
+html.theme-light .icon-sun {
+  display: none;
+}
+
+html.theme-light .icon-moon {
+  display: block;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.button-primary {
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  transform: translateY(-2px);
+}
+
+.button-outline {
+  background: var(--bg-elevated);
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.button-outline:hover,
+.button-outline:focus-visible {
+  transform: translateY(-2px);
+}
+
+.nav-toggle {
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main {
+  padding-top: 7rem;
+}
+
+.hero {
+  padding: 4rem 0 5.5rem;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin-top: 1.3rem;
+  max-width: 44ch;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.price-strip-label {
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.price-strip {
+  display: flex;
+  margin-top: 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.price-item {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-left: 1px solid var(--rule);
+}
+
+.price-item:first-child {
+  border-left: none;
+}
+
+.price-num {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--accent-strong);
+}
+
+.price-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  margin-top: 0.2rem;
+}
+
+.trust-line {
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+section {
+  padding: 5.5rem 0;
+}
+
+.section-head {
+  margin-bottom: 3rem;
+  max-width: 48ch;
+}
+
+.section-head h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  margin-top: 0.5rem;
+}
+
+.section-head p {
+  margin-top: 1rem;
+  color: var(--ink-dim);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.service-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: rgba(47, 134, 196, 0.12);
+  color: var(--accent-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  background: var(--accent-strong);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.service-card h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.3rem;
+  margin-top: 1.4rem;
+}
+
+.service-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.service-price .price-num {
+  font-size: 1.4rem;
+}
+
+.service-card p {
+  margin-top: 1rem;
+  color: var(--ink-dim);
+  flex-grow: 1;
+}
+
+.service-card .button {
+  margin-top: 1.5rem;
+  align-self: flex-start;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.process-step {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.process-step .step-tag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.process-step h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  margin-top: 0.6rem;
+}
+
+.process-step p {
+  margin-top: 0.6rem;
+  color: var(--ink-dim);
+}
+
+.process-note {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.process-note p {
+  color: var(--ink-dim);
+  max-width: 42ch;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.info-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.info-card h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+.info-card p {
+  margin-top: 0.6rem;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+footer {
+  background: var(--bg-elevated);
+  border-radius: 2rem 2rem 0 0;
+  padding: 4.5rem 0 2.5rem;
+  margin-top: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+}
+
+footer h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+}
+
+footer .lead {
+  margin-top: 1rem;
+  color: var(--ink-dim);
+  max-width: 40ch;
+}
+
+footer .button-primary {
+  margin-top: 1.5rem;
+}
+
+.detail {
+  margin-top: 1.4rem;
+  color: var(--ink-dim);
+}
+
+.detail strong {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 0.3rem;
+}
+
+.detail a {
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.foot-bottom {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .price-strip {
+    flex-direction: column;
+  }
+  .price-item {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+  .price-item:first-child {
+    border-top: none;
+  }
+}
+
+@media (max-width: 720px) {
+  nav ul {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    display: none;
+  }
+  nav ul.open {
+    display: flex;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Westlake<small>Pressure Wash</small></div>
+  <nav>
+    <ul id="nav-list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark mode" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+      </svg>
+    </button>
+    <a class="button button-primary" href="mailto:westlakepressurewash@icloud.com?subject=Booking%20a%20wash">Book a wash</a>
+  </div>
+  <button class="nav-toggle" id="nav-toggle">Menu</button>
+</header>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Premium neighborhood exterior cleaning</div>
+      <h1>Driveway and trashcan cleaning that makes home feel freshly kept.</h1>
+      <p>I help homeowners refresh curb appeal with simple pricing, careful work, and a clean finish you notice before you reach the front door.</p>
+      <div class="cta-row">
+        <a class="button button-primary" href="mailto:westlakepressurewash@icloud.com?subject=Availability%20request">Email for availability</a>
+        <a class="button button-outline" href="#services">See pricing</a>
+      </div>
+      <div class="price-strip-label">Services from $30</div>
+      <div class="price-strip">
+        <div class="price-item">
+          <span class="price-num">$75</span>
+          <span class="price-label">Driveways</span>
+        </div>
+        <div class="price-item">
+          <span class="price-num">$12</span>
+          <span class="price-label">Per trashcan</span>
+        </div>
+        <div class="price-item">
+          <span class="price-num">$100</span>
+          <span class="price-label">Both together</span>
+        </div>
+      </div>
+      <div class="trust-line">Based in Westlake, owner operated</div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head fade">
+        <div class="eyebrow">Simple pricing</div>
+        <h2>Choose the clean that fits your week.</h2>
+        <p>Transparent neighborhood pricing for the most requested home exterior refreshes.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade">
+          <div class="card-top">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+          </div>
+          <h3>Driveways</h3>
+          <div class="service-price">
+            <span class="price-num">$75</span>
+            <span class="price-label">per wash</span>
+          </div>
+          <p>Lift away weathering, tire marks, and everyday buildup for a cleaner approach to your home.</p>
+          <a class="button button-outline" href="mailto:westlakepressurewash@icloud.com?subject=Driveway%20wash%20quote">Get a quote</a>
+        </div>
+        <div class="service-card fade">
+          <div class="card-top">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 7h14l-1.2 13.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 7z"></path>
+                <path d="M9 7V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V7"></path>
+                <path d="M3 7h18"></path>
+              </svg>
+            </div>
+            <span class="badge">Best value</span>
+          </div>
+          <h3>Trashcans</h3>
+          <div class="service-price">
+            <span class="price-num">$30</span>
+            <span class="price-label">for all 3</span>
+          </div>
+          <p>Freshen one bin for $12, or clean all 3 trashcans together for $30.</p>
+          <a class="button button-outline" href="mailto:westlakepressurewash@icloud.com?subject=Trashcan%20cleaning%20quote">Get a quote</a>
+        </div>
+        <div class="service-card fade">
+          <div class="card-top">
+            <div class="service-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="6" width="11" height="11" rx="1.5"></rect>
+                <rect x="10" y="3" width="11" height="11" rx="1.5"></rect>
+              </svg>
+            </div>
+            <span class="badge">Save $5</span>
+          </div>
+          <h3>Driveway + Trashcans</h3>
+          <div class="service-price">
+            <span class="price-num">$100</span>
+            <span class="price-label">bundle</span>
+          </div>
+          <p>Bundle both services together for a full curbside refresh and save compared with booking separately.</p>
+          <a class="button button-outline" href="mailto:westlakepressurewash@icloud.com?subject=Bundle%20quote">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head fade">
+        <div class="eyebrow">How it works</div>
+        <h2>A careful clean, without the back-and-forth.</h2>
+        <p>Send a quick email, confirm what needs attention, and get a refreshed driveway, cans, or both.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step fade">
+          <div class="step-tag">Step 01</div>
+          <h4>Email the address</h4>
+          <p>Share your address, what you want cleaned, and the best timing for service.</p>
+        </div>
+        <div class="process-step fade">
+          <div class="step-tag">Step 02</div>
+          <h4>Get the reset</h4>
+          <p>Driveway surfaces and bins are washed with a tidy, detail first approach.</p>
+        </div>
+        <div class="process-step fade">
+          <div class="step-tag">Step 03</div>
+          <h4>Enjoy curb appeal</h4>
+          <p>A cleaner entry, fresher bins, and a home exterior that feels better kept.</p>
+        </div>
+      </div>
+      <div class="process-note fade">
+        <p>Local service, straightforward pricing, and easy email booking.</p>
+        <a class="button button-primary" href="#contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap">
+      <div class="section-head fade">
+        <div class="eyebrow">Good to know</div>
+        <h2>A few details before you request</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card fade">
+          <h4>Accepted payments</h4>
+          <p>Cash, PayPal, and Venmo are accepted.</p>
+        </div>
+        <div class="info-card fade">
+          <h4>Availability</h4>
+          <p>Weekdays after 8am and before 7pm. Saturdays from noon to 7pm. No Sundays.</p>
+        </div>
+        <div class="info-card fade">
+          <h4>Water source</h4>
+          <p>Service uses the customer's water source at the address provided.</p>
+        </div>
+        <div class="info-card fade">
+          <h4>Soap preference</h4>
+          <p>Request soap, no soap, or a recommendation based on the job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="fade">
+        <h2>Ready for a cleaner curbside?</h2>
+        <p class="lead">Email Westlake Pressure Wash to ask about availability for driveways, individual trashcans, all 3 trashcans, or the $100 bundle.</p>
+        <a class="button button-primary" href="mailto:westlakepressurewash@icloud.com?subject=Quote%20request">Email westlakepressurewash@icloud.com</a>
+      </div>
+      <div class="fade">
+        <div class="detail">
+          <strong>Email</strong>
+          <a href="mailto:westlakepressurewash@icloud.com">westlakepressurewash@icloud.com</a>
+        </div>
+        <div class="detail">
+          <strong>Hours</strong>
+          Weekdays 8am to 7pm, Saturdays noon to 7pm
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Westlake Pressure Wash</span>
+      <span>Owner operated</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navToggle = document.getElementById('nav-toggle');
+const navList = document.getElementById('nav-list');
+navToggle.addEventListener('click', function () {
+  navList.classList.toggle('open');
+});
+
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', function () {
+  const isLight = document.documentElement.classList.toggle('theme-light');
+  themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+});
+
+const faders = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+faders.forEach(function (el) {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
